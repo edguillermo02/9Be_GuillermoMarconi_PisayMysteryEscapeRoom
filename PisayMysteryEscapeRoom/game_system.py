@@ -34,6 +34,7 @@ def get_current_puzzle():
 
 def view_progress():
   print("===== PUZZLE PROGRESS =====")
+  print()
   found_unsolved = False
   number = 1
   
@@ -51,3 +52,36 @@ def view_progress():
 
     print(str(number) + ".", puzzle.puzzle_name, "-", status)
     number = number + 1
+
+def view_attempts():
+  print("===== INCORRECT ATTEMPTS =====")
+  total = 0
+
+  for puzzle in escape_puzzles:
+    attempts = puzzle.get_attempts()
+    print(puzzle.puzzle_name + ":", attempts)
+    total = total + attempts
+
+  print("----------------------------------")
+  print("Total Incorrect Attempts:", total)
+
+
+def solve_current_puzzle():
+  current = get_current_puzzle()
+
+  if current == None:
+    print("Wowwww yay, you win, you escaped, wow.")
+    return
+
+  if current.is_locked_out() == True:
+    print("SECURITY WRANING. This puzzle is locked out. Bye bye.")
+    return
+
+  solved = run_puzzle(current)
+
+  if solved == True:
+    next_puzzle = get_current_puzzle()
+    if next_puzzle != None:
+      print("Next puzzle is now available.")
+    else:
+      print("Wowwww yay, you win, you escaped, wow.")
