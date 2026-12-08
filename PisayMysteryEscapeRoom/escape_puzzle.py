@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 class EscapePuzzle(ABC):
-    def __init__(self, puzzle_name, answer, solved, attempts):
+    def __init__(self, puzzle_name, answer):
         self.puzzle_name = puzzle_name
         self.__answer = answer
         self.__solved = False
@@ -9,18 +9,24 @@ class EscapePuzzle(ABC):
 
     def get_status(self):
         return self.__solved
+    
     def get_attempts(self):
         return self.__attempts
+    
     def is_correct(self, user_answer):
         return str(user_answer) == self.__answer
+    
     def mark_solved(self):
         self.__solved = True
+    
     def record_attempt(self):
         self.__attempts = 0 
         while self.__attempts < 3 :
             self.__attempts += 1
+    
     def is_locked_out(self):
-        return not mark_solved() and self.__attempts >= 3
+        return not self.__solved and self.__attempts >= 3
+    
     
     @abstractmethod
     def display_puzzle(self):
