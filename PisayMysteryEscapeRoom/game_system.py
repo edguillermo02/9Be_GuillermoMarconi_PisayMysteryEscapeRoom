@@ -79,6 +79,7 @@ def solve_current_puzzle():
 
   solved = run_puzzle(current)
 
+  
   if solved == True:
     next_puzzle = get_current_puzzle()
     if next_puzzle != None:
