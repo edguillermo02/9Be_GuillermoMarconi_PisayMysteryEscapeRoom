@@ -70,7 +70,7 @@ def solve_current_puzzle():
   current = get_current_puzzle()
 
   if current == None:
-    print("Wowwww yay, you win, you escaped, wow.")
+    print("All puzzles have been solved or are locked out. No puzzles available to solve.")
     return
 
   if current.is_locked_out() == True:
