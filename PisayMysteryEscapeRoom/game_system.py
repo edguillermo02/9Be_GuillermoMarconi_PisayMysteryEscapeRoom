@@ -28,7 +28,7 @@ def run_puzzle(puzzle):
 
 def get_current_puzzle():
   for puzzle in escape_puzzles:
-    if puzzle.get_status() == False:
+    if puzzle.get_status() == False and not puzzle.is_locked_out():
       return puzzle
   return None
 
@@ -70,18 +70,22 @@ def solve_current_puzzle():
   current = get_current_puzzle()
 
   if current == None:
-    print("Wowwww yay, you win, you escaped, wow.")
+    print("All puzzles have been solved or are locked out. No puzzles available to solve.")
     return
 
   if current.is_locked_out() == True:
-    print("SECURITY WRANING. This puzzle is locked out. Bye bye.")
+    print("SECURITY WARNING. This puzzle is locked out. Bye bye.")
     return
 
   solved = run_puzzle(current)
 
+  
   if solved == True:
     next_puzzle = get_current_puzzle()
     if next_puzzle != None:
       print("Next puzzle is now available.")
     else:
-      print("Wowwww yay, you win, you escaped, wow.")
+      print("====================================")
+      print("ESCAPE SUCCESSFUL!")
+      print("You have unlocked the laboratory!")
+      print("====================================")
