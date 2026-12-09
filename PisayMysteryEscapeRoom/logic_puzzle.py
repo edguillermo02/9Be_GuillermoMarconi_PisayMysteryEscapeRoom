@@ -10,7 +10,6 @@ class LogicPuzzle(EscapePuzzle):
         print("The result is 57. What is the original security code?")
     
     def check_answer(self, user_answer):
-        
         while True:
             try:
                 clean_answer = int(user_answer.strip())
@@ -18,7 +17,6 @@ class LogicPuzzle(EscapePuzzle):
             except ValueError:
                 print("Invalid input. Please enter a valid integer.")
                 user_answer = input("Enter your answer: ")
-
 
         while not self.get_status() and not self.is_locked_out():
             if self.is_correct(clean_answer):

@@ -9,10 +9,9 @@ class CipherPuzzle(EscapePuzzle):
               print("Decode the encrypted message:")
               print("QJTBZ")
               print("Hint: Move each letter one position backward in the alphabet.")
-              
         def check_answer(self, user_answer):
                 clean_answer = user_answer.strip().upper()
-                while not self.__solved and not self.is_locked_out():
+                while not self.get_status() and not self.is_locked_out():
                     if self.is_correct(clean_answer):
                         self.mark_solved()
                         print("Correct! You've solved the Cipher Puzzle.")
@@ -25,4 +24,3 @@ class CipherPuzzle(EscapePuzzle):
                         else:
                             print(f"Incorrect answer. You have {3 - self.get_attempts()} attempts left.")
                             return False
-                        
