@@ -43,3 +43,4 @@ class CodeVault(EscapePuzzle):
     else:
       self.record_attempt()
       return False
+

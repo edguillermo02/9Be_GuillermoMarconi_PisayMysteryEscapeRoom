@@ -24,6 +24,5 @@ def main():
     else:
       print("Invalid choice... options are literally there.")
 
-
 if __name__ == "__main__":
     main()
